@@ -1,3 +1,0 @@
-# QuoteMaker
-# QuoteMaker
-# QuoteMaker
