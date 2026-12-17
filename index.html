@@ -522,7 +522,7 @@ function buildQuotePDF(jsPDF, d, logo) {
   }
 
   function heading(text) {
-    ensure(48);
+    ensure(90);
     y += 8;
     font("bold", 12.5, DARK);
     doc.text(text, M, y + 12);
@@ -582,10 +582,19 @@ function buildQuotePDF(jsPDF, d, logo) {
     "Skimmers and leaf baskets cleaned each visit.",
     "Pool walls, floor, and tiles brushed each visit.",
     "Pool water tested and balanced each visit.",
-    "After every visit, a report is emailed to you with photos, my notes, chemical readings and doses, and the details of the work.",
     "All necessary chemicals are included in your monthly price.",
   ]);
   para("In the event of heavy rain, hurricanes, algae blooms, or other conditions causing excessive chemical demand, additional chemicals may be recommended. I’ll text or email you before adding any charge, and nothing extra is billed without your authorization.", { size: 9.5, color: MUTED });
+
+  heading("Service reports");
+  para("After every visit, I email you a service report so you can see exactly what was done. Each report includes:", { after: 3 });
+  bullets([
+    "Photos of your pool",
+    "My notes from the visit",
+    "Chemical readings and doses",
+    "The service date and details of the work",
+  ]);
+  para("You’ll also have access to an online customer portal where every past report is saved, so you can look back at any visit. You can manage auto-pay there too.");
 
   if (d.salt) {
     heading("Salt pool care");
@@ -597,7 +606,7 @@ function buildQuotePDF(jsPDF, d, logo) {
 
   heading("Billing and payment");
   para("Invoices are emailed on the 1st and due by the end of the month. Pay by card, Zelle, cash, check, or bank transfer. Service may be paused if a balance is more than 30 days past due.");
-  lead("Customer portal.", "You’ll also get access to an online portal where you can view every past service report and set up auto-pay.");
+  lead("Customer portal.", "You can manage auto-pay through your customer portal.");
 
   heading("Terms");
   lead("Holidays and vacation.", "Service runs 49 weeks a year. Thanksgiving week, Christmas week, and one vacation week are built into your monthly rate, so your price stays the same all year. No invoice credit is issued for those weeks.");
@@ -610,7 +619,7 @@ function buildQuotePDF(jsPDF, d, logo) {
   // Acceptance
   ensure(90);
   heading("Acceptance");
-  para("By hiring Paradise Pool-n-Spa, you agree to these terms." + (d.start ? " If you’d like to get started, your first visit would be " + start + "." : "") + " Questions before then? Call or text 407 748 9334.", { after: 4 });
+  para("By hiring Paradise Pool-n-Spa, you agree to these terms." + (d.start ? " If you’d like to get started, your first visit would be " + start + "." : "") + " If you have any questions, please call or text me at 407 748 9334.", { after: 4 });
 
   // Footer
   const n = doc.getNumberOfPages();
